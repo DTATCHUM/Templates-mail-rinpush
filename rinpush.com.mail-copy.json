@@ -1,0 +1,28 @@
+{
+    "providerId": "rinpush.com",
+    "providerName": "Rinpush Mail",
+    "serviceId": "mail-copy",
+    "serviceName": "Rinpush Mail — zone copy (backup MX)",
+    "version": 1,
+    "syncPubKeyDomain": "rinpush.com",
+    "syncRedirectDomain": "mail.rinpush.com",
+    "description": "Adds a backup MX and merges the copy host into SPF via SPFM. Existing Rinpush mail records stay in place.",
+    "variableDescription": "%mail_host%: Rinpush cell used as backup MX / SPF copy (e.g. node-ma.rinpush.com).",
+    "records": [
+        {
+            "groupId": "mx-copy",
+            "type": "MX",
+            "host": "@",
+            "pointsTo": "%mail_host%",
+            "ttl": 3600,
+            "priority": 20
+        },
+        {
+            "groupId": "spf-copy",
+            "type": "SPFM",
+            "host": "@",
+            "ttl": 3600,
+            "spfRules": "a:%mail_host%"
+        }
+    ]
+}
